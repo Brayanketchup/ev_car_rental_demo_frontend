@@ -5,7 +5,7 @@ export async function fetchCars(filters : FilterProps) {
   const { manufacturer, model, limit } = filters;
 
     const headers = {
-		'X-RapidAPI-Key': 'REMOVED',
+		'X-RapidAPI-Key': process.env.NEXT_PUBLIC_RAPIDAPI_KEY ?? '',
 		'X-RapidAPI-Host': 'cars-by-api-ninjas.p.rapidapi.com'
 	}
     const response = await fetch (`https://cars-by-api-ninjas.p.rapidapi.com/v1/cars?make=${manufacturer}&model=${model}&limit=${limit}`, { headers: headers,});
